@@ -199,6 +199,7 @@ If this is not something you'd like, please let me know.
 - Adamson University
 - Singapore University of Technology and Design
 - Notre Dame University-Louaize
+- King Khalid University
 
 ### Australia
 
