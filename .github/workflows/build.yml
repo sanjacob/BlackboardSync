@@ -115,6 +115,9 @@ jobs:
 
   pyinstaller:
     needs: [ test ]
+    # Dependency bumps only need the tests; skipping the installers (and
+    # every packaging job after them) saves about 1 GB of artifacts each
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/pyinstaller.yml
     strategy:
       fail-fast: false
