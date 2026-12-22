@@ -45,3 +45,5 @@ jobs:
         with:
           name: ${{ format('build-{0}', inputs.runs-on) }}
           path: build.tar
+          # Only used by the packaging jobs in the same run
+          retention-days: 1

@@ -83,6 +83,8 @@ jobs:
         with:
           name: packaging
           path: replaced/
+          # Only used by later jobs in the same run
+          retention-days: 1
 
   pypi:
     needs: [ test ]
@@ -103,6 +105,7 @@ jobs:
         with:
           name: build-python
           path: dist
+          retention-days: 7
       - name: Deploy to PyPI
         if: startsWith(github.ref, 'refs/tags/')
         env:
@@ -112,6 +115,9 @@ jobs:
 
   pyinstaller:
     needs: [ test ]
+    # Dependency bumps only need the tests; skipping the installers (and
+    # every packaging job after them) saves about 1 GB of artifacts each
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/pyinstaller.yml
     strategy:
       fail-fast: false
@@ -151,6 +157,8 @@ jobs:
         with:
           name: package-windows-latest
           path: dist/*.exe
+          # For testing PR builds; tagged builds are attached to the release
+          retention-days: 14
 
   package-macos:
     needs: [ pyinstaller, version, package-prep ]
@@ -192,6 +200,8 @@ jobs:
         with:
           name: ${{ format('package-{0}', matrix.os) }}
           path: dist/*.dmg
+          # For testing PR builds; tagged builds are attached to the release
+          retention-days: 14
 
   package-windows-msix:
     needs: [ pyinstaller, version, package-prep ]
@@ -234,6 +244,8 @@ jobs:
         with:
           name: package-msixupload
           path: '*.msixupload'
+          # Not attached to releases: keep tagged builds for Store submission
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/') && 90 || 14 }}
 
   deploy-msstore:
     runs-on: windows-latest
