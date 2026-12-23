@@ -1127,6 +1127,16 @@
     "api_url": "https://campus.ilerna.com"
   },
   {
+    "name": "King Khalid University",
+    "short_name": "KKU",
+    "country": "SA",
+    "login": {
+      "start_url": "https://mysso.kku.edu.sa/cas/login?service=https%3A%2F%2Flms.kku.edu.sa",
+      "target_url": "https://lms.kku.edu.sa/ultra/"
+    },
+    "api_url": "https://mysso.kku.edu.sa/cas/login?service=https%3A%2F%2Flms.kku.edu.sa"
+  },
+  {
     "name": "Fakeboard",
     "short_name": "dev",
     "login": {
