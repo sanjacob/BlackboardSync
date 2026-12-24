@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Downloaded files and folders keep their modification time from Blackboard
 - A notification warns when the network connection is unstable
 - Downloaded files are marked as coming from the internet (Mark of the Web on Windows, quarantine on macOS), as browsers do
+- Add support for University of Queensland (@ManikaHennedige)
 
 ### Fixed
 - File and folder names are shortened to fit the 255-byte limit, keeping their extension

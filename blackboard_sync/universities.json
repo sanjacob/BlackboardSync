@@ -1127,6 +1127,16 @@
     "api_url": "https://campus.ilerna.com"
   },
   {
+    "name": "University of Queensland",
+    "short_name": "UQ",
+    "country": "AU",
+    "login": {
+      "start_url": "https://learn.uq.edu.au",
+      "target_url": "https://learn.uq.edu.au/ultra/"
+    },
+    "api_url": "https://learn.uq.edu.au"
+  },
+  {
     "name": "Fakeboard",
     "short_name": "dev",
     "login": {

@@ -208,6 +208,7 @@ If this is not something you'd like, please let me know.
 - Griffith University
 - Curtin University
 - Western Sydney University
+- University of Queensland
 
 ###### New Zealand
 
